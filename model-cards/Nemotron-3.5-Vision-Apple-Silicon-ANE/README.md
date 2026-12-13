@@ -63,7 +63,7 @@ async def encode_page(pixel_values_448_fp16):
     return out["vision_tokens"].numpy()  # [1, 2048, 1, 256]
 ```
 
-Standalone runners, benchmarks, and sibling ports live in [nemo-retriever-apple-silicon](https://github.com/alexpospekhov/nemo-retriever-apple-silicon).
+Run with USE_OS_COREAI=1 on M3 Max (h15c, macOS 27.3+) and coreai-core 1.0.0. Standalone runners, benchmarks, and sibling ports live in [nemo-retriever-apple-silicon](https://github.com/alexpospekhov/nemo-retriever-apple-silicon).
 
 ## Limitations and what failed
 

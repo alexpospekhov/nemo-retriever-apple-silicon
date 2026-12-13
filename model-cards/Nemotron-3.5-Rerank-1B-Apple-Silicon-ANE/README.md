@@ -35,14 +35,14 @@ Native Apple Neural Engine conversions of the text cross-encoder from [nvidia/Ne
 
 ## Measured benchmarks on M3 Max
 
-Recorded synchronously on Apple M3 Max (48 GB unified memory, macOS 27.3 RC) across 48 deterministic query-passage pairs. Outputs were compared against PyTorch FP32 references with cosine and SNR computed in IEEE-754 double precision (FP64).
+Recorded synchronously on Apple M3 Max (48 GB unified memory, macOS 27.3 RC), with FP64 cosine and SNR measured across 48 deterministic query-passage pairs against PyTorch FP32.
 
-| Variant | Body size (MB) | Median (ms) | FP64 cosine | SNR (dB) |
+| Variant | Body size (MB) | Standalone (ms) | FP64 cosine | SNR (dB) |
 | --- | ---: | ---: | ---: | ---: |
 | Core ML 9 ANE LUT8 | 878.6 | 47.22 | 0.999986 | 36.86 |
-| Core AI ANE FP16 | 1,748.3 | 88.04 | 0.999995 | 50.10 |
+| Core AI ANE FP16 | 1,748.3 | 104.20 | 0.999995 | 50.10 |
 
-Core ML 9 LUT8 ANE cuts transformer body size by 1.99x to 878.6 MB, or 1.42 GB total on disk including the 512 MiB mmap token sidecar. Across 48 live pairs it runs at 50.65 ms/pair vs 88.04 ms/pair for Core AI FP16 ANE, and standalone median latency drops from 104.20 ms to 47.22 ms with p10 at 46.98 ms. Paired with Nemotron-3-Embed-1B LUT8, both compiled ANE bodies occupy 1.76 GB on disk, or 2.83 GB total including both 512 MiB token sidecars, on 100% ANE.
+Core ML 9 LUT8 ANE cuts transformer body size by 1.99x to 878.6 MB (1.42 GB for the LUT8 body plus the 512 MiB mmap token sidecar; this repo also includes the 1,748.3 MB Core AI FP16 build). Standalone median latency drops 2.21x from 104.20 ms to 47.22 ms (p10 46.98 ms), and across 48 live pairs it runs 1.74x faster at 50.65 ms/pair vs 88.04 ms/pair for Core AI FP16 ANE. Paired with Nemotron-3-Embed-1B LUT8, both compiled ANE bodies occupy 1.76 GB on disk (2.83 GB combined with both 512 MiB token sidecars) on 100% ANE.
 
 ## Quickstart
 
@@ -68,7 +68,7 @@ logit = float(np.ravel(out["logit"])[0])
 print("Relevance logit:", logit)
 ```
 
-Format pairs exactly as `query: {q}\n\npassage: {d}` with `add_special_tokens=False` to match upstream chat_template.jinja. End-to-end tokenizer and mmap scripts live in [nemo-retriever-apple-silicon](https://github.com/alexpospekhov/nemo-retriever-apple-silicon).
+Format pairs as `query: {q}\n\npassage: {d}` with `add_special_tokens=False` to match upstream chat_template.jinja. Core ML 9 LUT8 runs on macOS 15+; the included Core AI `.h15c.aimodelc` bundle targets M3 Max (h15c, macOS 27.3+, `USE_OS_COREAI=1`). End-to-end tokenizer and mmap scripts live in [nemo-retriever-apple-silicon](https://github.com/alexpospekhov/nemo-retriever-apple-silicon).
 
 ## Limitations and what failed
 

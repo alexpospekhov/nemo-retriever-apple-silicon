@@ -21,7 +21,7 @@ tags:
 
 # Nemotron Page Elements v3 on Apple Neural Engine
 
-Native Apple Core AI Neural Engine conversion of [nvidia/nemotron-page-elements-v3](https://huggingface.co/nvidia/nemotron-page-elements-v3), a 54.15M parameter YOLOX document layout detector at 1024x1024 resolution. Runs 100% on the 16-core Apple Neural Engine in a single fused ANE region with 0% Metal GPU usage, executing 2.21x faster than the M3 Max 40-core GPU with exact 23/23 bounding-box agreement at confidence >= 0.01 and 11/11 visible boxes at >= 0.25.
+Native Apple Core AI Neural Engine conversion of [nvidia/nemotron-page-elements-v3](https://huggingface.co/nvidia/nemotron-page-elements-v3), a 54.15M parameter YOLOX document layout detector at 1024x1024 resolution. Runs 100% on the 16-core Apple Neural Engine in a single fused ANE region with 0% Metal GPU usage, executing 2.21x faster than the M3 Max 40-core GPU with exact 23/23 bounding-box agreement vs PyTorch FP32 on the reference page.
 
 <img src="./assets/showcase-yolox-ane-arxiv.png" alt="Live nemotron-page-elements-v3 Core AI FP16 ANE detections on arXiv 2406.08085 page 3 matching PyTorch FP32 with IoU 0.97 to 1.00" />
 
@@ -66,7 +66,7 @@ async def detect(image_fp16_1024):
     return out["p3"].numpy(), out["p4"].numpy(), out["p5"].numpy()
 ```
 
-Standalone runners, benchmarks, and sibling ports live in [nemo-retriever-apple-silicon](https://github.com/alexpospekhov/nemo-retriever-apple-silicon).
+Run with USE_OS_COREAI=1 on M3 Max (h15c, macOS 27.3+) and coreai-core 1.0.0. Standalone runners, benchmarks, and sibling ports live in [nemo-retriever-apple-silicon](https://github.com/alexpospekhov/nemo-retriever-apple-silicon).
 
 ## Limitations and what failed
 

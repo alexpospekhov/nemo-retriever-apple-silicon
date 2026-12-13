@@ -39,7 +39,7 @@ All measurements were recorded synchronously on one MacBook Pro (Mac15,9, Apple 
 | [Nemotron-3.5 Vision](./model-cards/Nemotron-3.5-Vision-Apple-Silicon-ANE/README.md) | Core AI ANE FP16 | 832.4 | 247.6 | 0.999792 |
 | [Page Elements v3](./model-cards/Nemotron-Page-Elements-v3-Apple-Silicon-ANE/README.md) | Core AI ANE FP16 | 111.3 | 42.5 | 0.999921 |
 
-Static input buckets: sequence length 256 for Nemotron-3-Embed-1B and Nemotron-3.5-Rerank-1B (878.6 MB compiled transformer bodies plus each package's 512 MiB mmap FP16 token sidecar), 448x448 for the 413.79M Pixtral 24L vision tower, and 1024x1024 for Page Elements v3. Both 1B text packages also include Core AI ANE FP16 builds (1,748.3 MB body, 83.1 ms embed, 0.999972 cosine).
+Static input buckets: sequence length 256 for Nemotron-3-Embed-1B and Nemotron-3.5-Rerank-1B (878.6 MB compiled transformer bodies plus each package's 512 MiB mmap FP16 token sidecar), 448x448 for the 413.79M Pixtral 24L vision tower, and 1024x1024 for Page Elements v3. Both 1B text packages also include Core AI ANE FP16 builds (1,748.3 MB body; 83.1 ms embed at 0.999972 cosine, 104.2 ms standalone / 88.0 ms 48-pair rerank at 0.999995 cosine).
 
 ## Quickstart
 
@@ -65,7 +65,7 @@ USE_OS_COREAI=1 python3 ./examples/run_coreai_model.py \
   --compute ane
 ```
 
-Prerequisites: Apple Silicon Mac tested on M3 Max 48 GB under macOS 27.3 RC, Python 3.12 with `coremltools` 9.0, `transformers`, or `coreai-core` 1.0.0. Core ML 9 LUT8 packages run on macOS 15+, while Core AI `.h15c.aimodelc` bundles require macOS 27.3+.
+Prerequisites: Apple Silicon Mac tested on M3 Max 48 GB under macOS 27.3 RC, Python 3.12 with `coremltools` 9.0, `transformers`, or `coreai-core` 1.0.0. Core ML 9 LUT8 packages run on macOS 15+, while Core AI `.h15c.aimodelc` bundles are precompiled for M3 Max (h15c) on macOS 27.3+.
 
 ## Live model outputs
 
@@ -101,7 +101,7 @@ Testing 8-bit grouped-channel palettization (group size 32) head-to-head against
   </picture>
 </p>
 
-On memory-bandwidth-bound 1x1 BC1S transformers, Core ML 9 LUT8 wins decisively. Both Nemotron-3-Embed-1B and Nemotron-3.5-Rerank-1B drop in transformer body size from 1,748.3 MB to 878.6 MB, a 1.99x body reduction (1.42 GB per repo including the 512 MiB mmap token sidecar). Latency drops to 47.2 ms across 913 and 909 pure ANE ops with 0 GPU and 0 CPU ops in `MLComputePlan`.
+On memory-bandwidth-bound 1x1 BC1S transformers, Core ML 9 LUT8 wins decisively. Both Nemotron-3-Embed-1B and Nemotron-3.5-Rerank-1B drop in transformer body size from 1,748.3 MB to 878.6 MB, a 1.99x body reduction (1.42 GB for the LUT8 body plus 512 MiB mmap token sidecar; each HF repo also packages the 1,748.3 MB Core AI FP16 build). Latency drops to 47.2 ms across 913 and 909 pure ANE ops with 0 GPU and 0 CPU ops in `MLComputePlan`.
 
 On compute-bound 3x3 convolutions and deep vision transformers, calibrated Core AI FP16 wins. Page Elements v3 slows from 42.5 ms to 101.5 ms and drops from 37.98 dB to 16.50 dB in Core ML 9 LUT8 as 11 ops spill to GPU. Pixtral 24L overflows under uncalibrated Core ML FP16 casting to 0.1709 cosine and -29.57 dB SNR, while Core AI calibrated FP16 holds 0.999792 cosine on ANE and 0.999996 on GPU.
 
@@ -134,7 +134,7 @@ Evaluated on a custom 24-query Russian, English, and Spanish technical suite cov
 
 Each converted weight package retains the exact license of its upstream NVIDIA checkpoint:
 
-- OpenMDW-1.1: `Nemotron-3-Embed-1B`, `Nemotron-3.5-Embed-1B`, `Nemotron-3.5-Rerank-1B`
+- OpenMDW-1.1: `Nemotron-3-Embed-1B`, `Nemotron-3.5-Embed-1B` (Pixtral vision tower), `Nemotron-3.5-Rerank-1B`
 - NVIDIA Open Model License: `nemotron-page-elements-v3`
 
 All original model architectures, training corpora, and base weights belong to NVIDIA Corporation and their respective authors. Scripts and benchmarks in this repository are licensed under [Apache-2.0](LICENSE).

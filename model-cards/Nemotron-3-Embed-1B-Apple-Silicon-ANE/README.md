@@ -42,7 +42,7 @@ Recorded synchronously on an Apple M3 Max (48 GB unified memory, macOS 27.3 RC) 
 | Core ML 9 ANE LUT8 | 878.6 | 47.23 | 0.999083 | 100.0% |
 | Core AI ANE FP16 | 1,748.3 | 83.13 | 0.999972 | 100.0% |
 
-Across 48 live corpus calls, Core ML 9 LUT8 ANE reaches 48.85 ms median latency (p10 47.12 ms standalone, 27.37 dB SNR) with 1.0000 NDCG@10 across all four language pairs, running 1.76x faster standalone and 2.03x faster across 48 corpus calls than Core AI FP16 ANE (99.07 ms corpus median, 42.50 dB SNR). Body sizes above exclude the required 512 MiB mmap FP16 token sidecar (1.42 GB total on disk for Core ML 9 LUT8 vs 2.29 GB for Core AI FP16).
+Across 48 live corpus calls, Core ML 9 LUT8 ANE reaches 48.85 ms median latency (p10 47.12 ms standalone, 27.37 dB SNR) with 1.0000 NDCG@10 across all four language pairs, running 1.76x faster standalone and 2.03x faster across 48 corpus calls than Core AI FP16 ANE (99.07 ms corpus median, 42.50 dB SNR). Body sizes above exclude the required 512 MiB mmap FP16 token sidecar (1.42 GB for the Core ML 9 LUT8 body plus sidecar, or 2.29 GB for Core AI FP16 plus sidecar; both variants ship in this repo).
 
 ### Matryoshka dimension truncation
 
@@ -83,7 +83,7 @@ vec = out["embedding"].ravel()
 print("Embedding shape:", vec.shape)
 ```
 
-Full end-to-end tokenizer and mmap sidecar scripts live in [nemo-retriever-apple-silicon](https://github.com/alexpospekhov/nemo-retriever-apple-silicon).
+Core ML 9 LUT8 runs on macOS 15+, while the optional Core AI .h15c.aimodelc bundle targets M3 Max h15c on macOS 27.3+ with USE_OS_COREAI=1. Full end-to-end tokenizer and mmap sidecar scripts using nemotron3_embed_tokens_f16.bin live in [nemo-retriever-apple-silicon](https://github.com/alexpospekhov/nemo-retriever-apple-silicon).
 
 ## Limitations and what failed
 
