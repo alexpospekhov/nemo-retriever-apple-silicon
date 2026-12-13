@@ -25,8 +25,7 @@ thumbnail: https://huggingface.co/alexpospekhov/Nemotron-Page-Elements-v3-Apple-
 <p align="center">
   <a href="https://github.com/alexpospekhov/nemo-retriever-apple-silicon">GitHub Code &amp; Scripts</a> |
   <a href="https://huggingface.co/collections/alexpospekhov/nvidia-nemotron-retriever-on-apple-neural-engine-6b1e413f1c25be2686605b4d">HF Collection</a> |
-  <a href="https://huggingface.co/nvidia/nemotron-page-elements-v3">Base Model</a> |
-  <a href="https://huggingface.co/papers/2107.08430">Paper (arXiv:2107.08430)</a>
+  <a href="https://huggingface.co/nvidia/nemotron-page-elements-v3">Base Model</a>
 </p>
 
 Native Apple Core AI Neural Engine conversion of [nvidia/nemotron-page-elements-v3](https://huggingface.co/nvidia/nemotron-page-elements-v3), a 54.15M parameter YOLOX document layout detector at 1024x1024 resolution. Runs 100% on the 16-core Apple Neural Engine in a single fused ANE region with 0% Metal GPU usage, executing 2.21x faster than the M3 Max 40-core GPU with exact 23/23 bounding-box agreement vs PyTorch FP32 on the reference page.
