@@ -37,7 +37,7 @@ Native Apple Neural Engine conversions of [nvidia/Nemotron-3-Embed-1B-BF16](http
 
 ## What changed during porting
 
-1. Externalized the 131,072 x 2,048 token embedding table into a 536.9 MB (536.9 MB (512 MiB)) zero-copy memory-mapped FP16 binary sidecar (`nemotron3_embed_tokens_f16.bin`) so the ANE graph avoids large gather operations.
+1. Externalized the 131,072 x 2,048 token embedding table into a 536.9 MB (512 MiB) zero-copy memory-mapped FP16 binary sidecar (`nemotron3_embed_tokens_f16.bin`) so the ANE graph avoids large gather operations.
 2. Authored all 16 bidirectional Ministral3 blocks in ANE-native BC1S 1x1 convolution layout with static sequence bucket 256 and precomputed RoPE tables.
 3. Applied 8-bit grouped-channel k-means palettization with group size 32 via Core ML 9 to halve ANE DRAM traffic on the 1.14B transformer body, verified as 913 ANE ops, 0 GPU ops, and 0 CPU ops via MLComputePlan.
 
@@ -50,7 +50,7 @@ Recorded synchronously on an Apple M3 Max (48 GB unified memory, macOS 27.3 RC) 
 | Core ML 9 ANE LUT8 | 878.6 | 47.23 | 0.999083 | 100.0% |
 | Core AI ANE FP16 | 1,748.3 | 83.13 | 0.999972 | 100.0% |
 
-Across 48 live corpus calls, Core ML 9 LUT8 ANE reaches 48.85 ms median latency with 47.12 ms p10 standalone and 27.37 dB SNR. It holds 1.0000 NDCG@10 across all four language pairs, running 1.76x faster standalone and 2.03x faster across 48 corpus calls than Core AI FP16 ANE at 99.07 ms corpus median and 42.50 dB SNR. Body sizes above exclude the required 536.9 MB or 536.9 MB (512 MiB) mmap FP16 token sidecar, giving 1.42 GB for the Core ML 9 LUT8 body plus sidecar or 2.29 GB for Core AI FP16 plus sidecar; both variants ship in this repo.
+Across 48 live corpus calls, Core ML 9 LUT8 ANE reaches 48.85 ms median latency with 47.12 ms p10 standalone and 27.37 dB SNR. It holds 1.0000 NDCG@10 across all four language pairs, running 1.76x faster standalone and 2.03x faster across 48 corpus calls than Core AI FP16 ANE at 99.07 ms corpus median and 42.50 dB SNR. Body sizes above exclude the required 536.9 MB or 512 MiB mmap FP16 token sidecar, giving 1.42 GB for the Core ML 9 LUT8 body plus sidecar or 2.29 GB for Core AI FP16 plus sidecar; both variants ship in this repo.
 
 ### Matryoshka dimension truncation
 

@@ -40,7 +40,7 @@ Native Apple Neural Engine conversions of the text cross-encoder from [nvidia/Ne
 
 ## What changed during porting
 
-1. Externalized the 131,072 x 2,048 token embedding table into a 536.9 MB (536.9 MB (512 MiB)) zero-copy memory-mapped FP16 binary sidecar to avoid large ANE gather ops.
+1. Externalized the 131,072 x 2,048 token embedding table into a 536.9 MB (512 MiB) zero-copy memory-mapped FP16 binary sidecar to avoid large ANE gather ops.
 2. Authored all 16 transformer layers in ANE-native BC1S 1x1 convolution layout with precomputed RoPE tables and static sequence length 256.
 3. Applied 8-bit grouped-channel k-means palettization with group size 32 via Core ML 9, verified as 909 ANE ops, 0 GPU ops, and 0 CPU ops via MLComputePlan.
 
@@ -53,7 +53,7 @@ Recorded synchronously on Apple M3 Max (48 GB unified memory, macOS 27.3 RC), wi
 | Core ML 9 ANE LUT8 | 878.6 | 47.22 | 0.999986 | 36.86 |
 | Core AI ANE FP16 | 1,748.3 | 104.20 | 0.999995 | 50.10 |
 
-Core ML 9 LUT8 ANE cuts transformer body size by 1.99x to 878.6 MB (1.42 GB for the LUT8 body plus the 536.9 MB (536.9 MB (512 MiB)) mmap token sidecar; this repo also includes the 1,748.3 MB Core AI FP16 build). Standalone median latency drops 2.21x from 104.20 ms to 47.22 ms (p10 46.98 ms), and across 48 live pairs it runs 1.74x faster at 50.65 ms/pair vs 88.04 ms/pair for Core AI FP16 ANE. Paired with Nemotron-3-Embed-1B LUT8, both compiled ANE bodies occupy 1.76 GB on disk (2.83 GB combined with both 536.9 MB (536.9 MB (512 MiB)) token sidecars) on 100% ANE.
+Core ML 9 LUT8 ANE cuts transformer body size by 1.99x to 878.6 MB (1.42 GB for the LUT8 body plus the 536.9 MB or 512 MiB mmap token sidecar; this repo also includes the 1,748.3 MB Core AI FP16 build). Standalone median latency drops 2.21x from 104.20 ms to 47.22 ms (p10 46.98 ms), and across 48 live pairs it runs 1.74x faster at 50.65 ms/pair vs 88.04 ms/pair for Core AI FP16 ANE. Paired with Nemotron-3-Embed-1B LUT8, both compiled ANE bodies occupy 1.76 GB on disk (2.83 GB combined with both 536.9 MB or 512 MiB token sidecars) on 100% ANE.
 
 ## Quickstart
 
