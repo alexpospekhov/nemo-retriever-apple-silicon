@@ -1,0 +1,109 @@
+{
+  "repository": "alexpospekhov/nemo-retriever-apple-silicon",
+  "host": "MacBook Pro (Mac15,9), Apple M3 Max, 40-core GPU, 16-core h15c ANE, 48 GB UMA",
+  "software": "macOS 27.3 RC, Core AI 1.0 GA (coreai-build 3610.5.4), Core ML 9, MLX 0.32.5",
+  "models_count": 4,
+  "hf_packages": [
+    "alexpospekhov/Nemotron-3-Embed-1B-Apple-Silicon-ANE",
+    "alexpospekhov/Nemotron-3.5-Rerank-1B-Apple-Silicon-ANE",
+    "alexpospekhov/Nemotron-3.5-Vision-Apple-Silicon-ANE",
+    "alexpospekhov/Nemotron-Page-Elements-v3-Apple-Silicon-ANE"
+  ],
+  "fp64_oracle": {
+    "precision": "IEEE-754 double (FP64)",
+    "audits": {
+      "YOLOX54M_fp16_ane": {
+        "numel": 236544,
+        "snr_db": 37.977,
+        "psnr_db": 51.195,
+        "cos": 0.9999206,
+        "mae": 0.4961496432842303,
+        "max_abs": 166.44039916992188
+      },
+      "YOLOX54M_fp16_gpu": {
+        "numel": 236544,
+        "snr_db": 63.879,
+        "psnr_db": 77.097,
+        "cos": 0.9999998,
+        "mae": 0.034719761344579776,
+        "max_abs": 6.3743133544921875
+      },
+      "Nemotron3Embed1B_ane": {
+        "numel": 2048,
+        "snr_db": 42.497,
+        "psnr_db": 53.193,
+        "cos": 0.9999719,
+        "mae": 0.00012916912745097875,
+        "max_abs": 0.0018897643312811852
+      },
+      "YOLOX54M_coreml_lut8_ane": {
+        "numel": 236544,
+        "snr_db": 16.5,
+        "psnr_db": 29.718,
+        "cos": 0.9889736,
+        "mae": 7.094178618567669,
+        "max_abs": 1063.2173919677734
+      },
+      "Nem3Embed1B_cml_lut8_ane": {
+        "numel": 2048,
+        "snr_db": 27.369,
+        "psnr_db": 38.066,
+        "cos": 0.9990833,
+        "mae": 0.0007501451800120407,
+        "max_abs": 0.008481561206281185
+      },
+      "Pixtral24L_fp16_ane": {
+        "numel": 524288,
+        "snr_db": 33.789,
+        "psnr_db": 59.158,
+        "cos": 0.9997916,
+        "mae": 0.0030186278367486095,
+        "max_abs": 0.26944583654403687
+      },
+      "Pixtral24L_fp16_gpu": {
+        "numel": 524288,
+        "snr_db": 51.44,
+        "psnr_db": 76.808,
+        "cos": 0.9999964,
+        "mae": 0.00036181093521713557,
+        "max_abs": 0.07859587669372559
+      },
+      "Rerank1B_48p_coreai_ane": {
+        "numel": 48,
+        "snr_db": 50.1,
+        "psnr_db": 50.522,
+        "cos": 0.9999951,
+        "mae": 0.007149636745452881,
+        "max_abs": 0.03383040428161621
+      },
+      "Rerank1B_48p_cml_lut8_ane": {
+        "numel": 48,
+        "snr_db": 36.858,
+        "psnr_db": 37.281,
+        "cos": 0.9999861,
+        "mae": 0.043941775957743325,
+        "max_abs": 0.07596111297607422
+      },
+      "Pixtral24L_cml_lut8_ane": {
+        "numel": 524288,
+        "snr_db": -29.571,
+        "psnr_db": -4.203,
+        "cos": 0.1709012,
+        "mae": 3.151658372602943,
+        "max_abs": 316.8070259094238
+      }
+    }
+  },
+  "real_data_end_to_end_verification": {
+    "nemotron_page_elements_v3_arxiv": {
+      "input": "Real arXiv:2406.08085 page 3 (1024x1024)",
+      "coreai_ane_ms": 49.2,
+      "exact_classes_vs_pytorch_fp32": "6/6",
+      "iou_range": [
+        0.9726,
+        0.9978
+      ],
+      "max_score_delta": 0.0069
+    }
+  }
+}

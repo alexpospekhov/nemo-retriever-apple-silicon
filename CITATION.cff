@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use these Apple Silicon conversions, scripts, or benchmarks, please cite this repository and the original NVIDIA model papers."
+title: "NVIDIA NeMo Retriever on Apple Neural Engine"
+type: software
+authors:
+  - family-names: Pospekhov
+    given-names: Alex
+    orcid: "https://orcid.org/0009-0006-0382-4576"
+repository-code: "https://github.com/alexpospekhov/nemo-retriever-apple-silicon"
+url: "https://github.com/alexpospekhov/nemo-retriever-apple-silicon"
+license: Apache-2.0
+version: "0.1.0"
+date-released: "2026-12-13"
+keywords:
+  - apple-silicon
+  - apple-neural-engine
+  - coreml
+  - coreai
+  - nemotron
+  - nemo-retriever
+  - rag
+  - embeddings
+  - reranker
+  - document-ai

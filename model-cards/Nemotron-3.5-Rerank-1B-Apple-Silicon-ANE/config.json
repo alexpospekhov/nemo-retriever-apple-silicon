@@ -1,0 +1,15 @@
+{
+  "architectures": ["Ministral3RerankBC1S"],
+  "model_type": "ministral3",
+  "base_model": "nvidia/Nemotron-3.5-Rerank-1B-BF16",
+  "runtime": "coreml",
+  "coremltools_version": "9.0",
+  "coreai_build": "3610.5.4",
+  "seq_len": 256,
+  "hidden_size": 2048,
+  "num_hidden_layers": 16,
+  "preferred_compute": "neural-engine",
+  "mlcomputeplan_ane_ops": 909,
+  "ane_regions": 1,
+  "license": "openmdw-1.1"
+}

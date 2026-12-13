@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" role="img">
+  <title>Core ML 9 LUT8 ANE vs Core AI FP16 ANE Architectural Split</title>
+  <desc>Two opposite Apple Neural Engine regimes across 1B BC1S transformers, 54M YOLOX CNN, and 24-layer Pixtral vision transformer.</desc>
+  <rect x="1" y="1" width="1198" height="678" rx="16" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+  <text x="48.0" y="52.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="32" font-weight="700" fill="#e6edf3" text-anchor="start">Core ML 9 LUT8 ANE vs Core AI FP16 ANE: Two Regimes</text>
+  <text x="48.0" y="82.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#8b949e" text-anchor="start">Bandwidth-bound 1x1 BC1S transformers win in Core ML 9 LUT8; 3x3 CNN &amp; 24L ViT win in calibrated Core AI FP16.</text>
+  <rect x="48" y="108" width="1104" height="252" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <rect x="48" y="108" width="6" height="252" rx="3" fill="#3fb950"/>
+  <rect x="70.0" y="124.0" width="592.0" height="32.0" rx="16.0" fill="#12261e" stroke="#3fb950" stroke-width="1.2"/>
+  <text x="366.0" y="145.4" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="600" fill="#3fb950" text-anchor="middle">REGIME 1: 1x1 BC1S TRANSFORMERS -&gt; CORE ML 9 LUT8 ANE WINS</text>
+  <text x="722.0" y="146.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="700" fill="#8b949e" text-anchor="start">SIZE, PLACEMENT &amp; FIDELITY</text>
+  <text x="70.0" y="198.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#e6edf3" text-anchor="start">Nemotron-3-Embed-1B</text>
+  <text x="70.0" y="222.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="15" font-weight="500" fill="#8b949e" text-anchor="start">1.14B 16L BC1S · 1,748 -&gt; 878.6 MB</text>
+  <rect x="344.0" y="174" width="356.0" height="26" rx="5" fill="#21262d"/>
+  <rect x="344.0" y="174" width="111.7" height="26" rx="5" fill="#8b949e"/>
+  <text x="463.7" y="193.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="700" fill="#e6edf3" text-anchor="start">Core AI FP16: 83.1 ms</text>
+  <text x="722.0" y="193.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="600" fill="#8b949e" text-anchor="start">1,748 MB · 1 ANE · cos 0.99997</text>
+  <rect x="344.0" y="210" width="356.0" height="26" rx="5" fill="#21262d"/>
+  <rect x="344.0" y="210" width="63.4" height="26" rx="5" fill="#3fb950"/>
+  <text x="415.4" y="229.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="700" fill="#e6edf3" text-anchor="start">Core ML LUT8: 47.2 ms</text>
+  <text x="722.0" y="229.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="600" fill="#3fb950" text-anchor="start">878.6 MB · 913 ANE · 1.76x · 100% R@1</text>
+  <text x="70.0" y="288.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#e6edf3" text-anchor="start">Nemotron-3.5-Rerank-1B</text>
+  <text x="70.0" y="312.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="15" font-weight="500" fill="#8b949e" text-anchor="start">1.14B 16L BC1S · 1,748 -&gt; 878.6 MB</text>
+  <rect x="344.0" y="264" width="356.0" height="26" rx="5" fill="#21262d"/>
+  <rect x="344.0" y="264" width="140.0" height="26" rx="5" fill="#8b949e"/>
+  <text x="492.0" y="283.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="700" fill="#e6edf3" text-anchor="start">Core AI FP16: 104.2 ms</text>
+  <text x="722.0" y="283.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="600" fill="#8b949e" text-anchor="start">1,748 MB · 1 ANE · cos 0.999995</text>
+  <rect x="344.0" y="300" width="356.0" height="26" rx="5" fill="#21262d"/>
+  <rect x="344.0" y="300" width="63.4" height="26" rx="5" fill="#3fb950"/>
+  <text x="415.4" y="319.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="700" fill="#e6edf3" text-anchor="start">Core ML LUT8: 47.2 ms</text>
+  <text x="722.0" y="319.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="600" fill="#3fb950" text-anchor="start">878.6 MB · 909 ANE · 2.21x · cos 0.99999</text>
+  <rect x="48" y="380" width="1104" height="252" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <rect x="48" y="380" width="6" height="252" rx="3" fill="#58a6ff"/>
+  <rect x="70.0" y="396.0" width="622.0" height="32.0" rx="16.0" fill="#122138" stroke="#58a6ff" stroke-width="1.2"/>
+  <text x="381.0" y="417.4" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="600" fill="#58a6ff" text-anchor="middle">REGIME 2: 3x3 CNN &amp; 24L VIT -&gt; CALIBRATED CORE AI FP16 WINS</text>
+  <text x="722.0" y="418.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="700" fill="#8b949e" text-anchor="start">SIZE, PLACEMENT &amp; FIDELITY</text>
+  <text x="70.0" y="470.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#e6edf3" text-anchor="start">Page Elements v3</text>
+  <text x="70.0" y="494.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="15" font-weight="500" fill="#8b949e" text-anchor="start">54.15M YOLOX 3x3 · 1024x1024</text>
+  <rect x="344.0" y="446" width="356.0" height="26" rx="5" fill="#21262d"/>
+  <rect x="344.0" y="446" width="57.1" height="26" rx="5" fill="#58a6ff"/>
+  <text x="409.1" y="465.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="700" fill="#e6edf3" text-anchor="start">Core AI FP16: 42.5 ms</text>
+  <text x="722.0" y="465.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="600" fill="#58a6ff" text-anchor="start">111.3 MB · 1 ANE · 2.39x · 38.0 dB</text>
+  <rect x="344.0" y="482" width="356.0" height="26" rx="5" fill="#21262d"/>
+  <rect x="344.0" y="482" width="136.3" height="26" rx="5" fill="#f85149"/>
+  <text x="488.3" y="501.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="700" fill="#e6edf3" text-anchor="start">Core ML LUT8: 101.5 ms</text>
+  <text x="722.0" y="501.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="600" fill="#f85149" text-anchor="start">55.0 MB · 11 GPU splits · 16.5 dB</text>
+  <text x="70.0" y="560.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#e6edf3" text-anchor="start">Pixtral 24L Vision</text>
+  <text x="70.0" y="584.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="15" font-weight="500" fill="#8b949e" text-anchor="start">413.8M 24L ViT · 448x448</text>
+  <rect x="344.0" y="536" width="356.0" height="26" rx="5" fill="#21262d"/>
+  <rect x="344.0" y="536" width="332.6" height="26" rx="5" fill="#58a6ff"/>
+  <text x="354.0" y="555.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="700" fill="#ffffff" text-anchor="start">Core AI Cal. FP16: 247.6 ms</text>
+  <text x="722.0" y="555.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="600" fill="#58a6ff" text-anchor="start">832.4 MB · 1 ANE · cos 0.99979 (33.8 dB)</text>
+  <rect x="344.0" y="572" width="356.0" height="26" rx="5" fill="#21262d"/>
+  <rect x="344.0" y="572" width="255.1" height="26" rx="5" fill="#f85149"/>
+  <text x="354.0" y="591.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="700" fill="#ffffff" text-anchor="start">Core ML LUT8: 189.9 ms</text>
+  <text x="722.0" y="591.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="600" fill="#f85149" text-anchor="start">419.9 MB · FAIL: cos 0.171 (-29.6 dB)</text>
+  <text x="48.0" y="660.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#8b949e" text-anchor="start">Median latency (ms, linear axis 0..260 ms, lower is faster) on M3 Max h15c ANE. Core AI LUT8 ANE fails AOT (aneCompileStatus=1).</text>
+</svg>
