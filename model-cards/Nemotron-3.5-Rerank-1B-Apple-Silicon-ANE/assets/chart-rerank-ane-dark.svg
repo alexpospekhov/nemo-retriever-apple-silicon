@@ -40,9 +40,9 @@
   <text x="906" y="240" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="15" fill="#8b949e">50.10 dB SNR · MAE 0.007</text>
 
   <rect x="636" y="264" width="492" height="82" rx="10" fill="#1c2128" stroke="#30363d" stroke-width="1"/>
-  <text x="652" y="290" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="700" fill="#d29922">SHIPPED WEIGHT FOOTPRINT (ZERO PICKLE)</text>
+  <text x="652" y="290" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="700" fill="#d29922">SHIPPED WEIGHT FOOTPRINT</text>
   <text x="652" y="316" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#e6edf3">878.6 MB LUT8 + 536.9 MB (512 MiB) vocab</text>
   <text x="652" y="336" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="15" fill="#8b949e">1.99x smaller than FP16 · 62.5% vs 58.3% pairwise acc on 24 pairs</text>
 
-  <text x="48" y="400" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" fill="#8b949e">Measured on Apple M3 Max 48 GB UMA (macOS 27.3 RC, Core ML 9 + Core AI 1.0 GA). Receipts: e009a &amp; e013.</text>
+  <text x="48" y="400" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" fill="#8b949e">Measured synchronously on Apple M3 Max 48 GB (macOS 27.3 RC, Core ML 9 + Core AI 1.0 GA) vs PyTorch FP32.</text>
 </svg>

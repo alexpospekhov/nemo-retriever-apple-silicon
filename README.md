@@ -1,16 +1,10 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg">
-    <img src="./assets/hero-light.svg" width="100%" alt="NVIDIA Nemotron Retriever on Apple Neural Engine: Nemotron-3/3.5 Embed, Rerank, Vision, and Page Elements v3 at 100% ANE and 0% GPU">
-  </picture>
-</p>
+# NVIDIA Nemotron Retriever on Apple Neural Engine
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Apple_Silicon-M3_Max_h15c_ANE-000000?style=flat&logo=apple&logoColor=white" alt="Apple Silicon M3 Max h15c ANE">
-  <img src="https://img.shields.io/badge/runtimes-Core_ML_9_LUT8_%7C_Core_AI_ANE-1a7f37?style=flat" alt="Core ML 9 LUT8 and Core AI ANE">
-  <img src="https://img.shields.io/badge/GPU_usage-0%25_Metal_contention-0969da?style=flat" alt="Zero Metal GPU contention">
-  <a href="https://huggingface.co/alexpospekhov"><img src="https://img.shields.io/badge/Hugging_Face-4_ANE_Ports-ffd21e?style=flat&logo=huggingface&logoColor=000" alt="Hugging Face ANE Ports"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-2563EB?style=flat-square" alt="Apache 2.0 License"></a>
+  <img src="https://img.shields.io/badge/target-Apple%20Neural%20Engine%20(0%25%20GPU)-1A7F37?style=flat-square" alt="Target: Apple Neural Engine">
+  <img src="https://img.shields.io/badge/platform-Apple%20Silicon-111827?style=flat-square&logo=apple&logoColor=white" alt="Apple Silicon">
+  <a href="https://huggingface.co/collections/alexpospekhov/nvidia-nemotron-retriever-on-apple-neural-engine-6b1e413f1c25be2686605b4d"><img src="https://img.shields.io/badge/Hugging%20Face-Nemotron%20Collection-F59E0B?style=flat-square" alt="Hugging Face Nemotron Retriever Collection"></a>
 </p>
 
 <p align="center">
@@ -22,11 +16,21 @@
   <a href="#licenses">Licenses</a>
 </p>
 
-# NVIDIA Nemotron Retriever on Apple Neural Engine
+---
 
-Native Apple Neural Engine ports of four NVIDIA Nemotron Retriever models for multilingual RAG, cross-encoder reranking, multimodal document vision, and layout detection: Nemotron-3-Embed-1B, Nemotron-3.5-Rerank-1B, Nemotron-3.5 Vision, and Page Elements v3. Every build runs 100% on the 16-core Apple Neural Engine with 0% Metal GPU usage, keeping the GPU free for local LLM decoding on unified memory Macs.
+Running local RAG embeddings, cross-encoder reranking, and PDF layout parsing on the Metal GPU competes with LLM decode bandwidth on unified-memory Macs. This repository moves all four NVIDIA Nemotron Retriever stages (Nemotron-3-Embed-1B, Nemotron-3.5-Rerank-1B, the 413.79M Pixtral 24L vision tower, and Page Elements v3) onto the 16-core Apple Neural Engine with 0% Metal GPU usage.
 
-All outputs were verified against upstream PyTorch FP32 references using independent IEEE-754 float64 cosine similarity and SNR checks, plus live end-to-end tests on a 24-query RU, EN, and ES technical retrieval suite and a real arXiv PDF page. Every package ships with zero CUDA dependencies and zero pickle weight files.
+Head-to-head benchmarking on M3 Max exposed a clean hardware split: 1x1 BC1S text transformers run nearly 2x faster and smaller in Core ML 9 LUT8 (47.2 ms, 878.6 MB body), while 3x3 document convolutions and 24-layer vision transformers require calibrated Core AI 1.0 GA FP16 to prevent activation overflow. All four packages are verified in float64 against PyTorch FP32 and tested on a 24-query RU/EN/ES retrieval suite and a real arXiv PDF page.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/demo-nemotron3-lut8-matrix-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/demo-nemotron3-lut8-matrix-light.svg">
+    <img src="./assets/demo-nemotron3-lut8-matrix-light.svg" width="100%" alt="Live Nemotron-3-Embed-1B Core ML 9 LUT8 ANE 24x24 cross-lingual retrieval matrix comparing full 2048d against Matryoshka 256d">
+  </picture>
+</p>
+
+*Live 24x24 RU/EN/ES cross-lingual cosine matrix on M3 Max ANE (Core ML 9 LUT8, 48.1 ms, 913 ANE ops, 0% GPU): 24/24 Recall@1 at 2048d and 23/24 at Matryoshka 256d.*
 
 ## Models
 
@@ -71,15 +75,7 @@ Prerequisites: Apple Silicon Mac tested on M3 Max 48 GB under macOS 27.3 RC, Pyt
 
 ### Cross-lingual retrieval matrix: Nemotron-3-Embed-1B (Core ML 9 LUT8 ANE)
 
-Live 24x24 cosine similarity matrix across RU, EN, ES, and RU-EN pairs measured at 48.1 ms on 913 ANE ops with 0% GPU. Core ML 9 LUT8 ANE hits 24/24 or 100.0% Recall@1 at 2048d and 23/24 or 95.8% at Matryoshka 256d for an 8x smaller vector index, while Core AI FP16 ANE hits 100.0% at 2048d, 1024d, and 256d.
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/demo-nemotron3-lut8-matrix-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/demo-nemotron3-lut8-matrix-light.svg">
-    <img src="./assets/demo-nemotron3-lut8-matrix-light.svg" width="100%" alt="Live Nemotron-3-Embed-1B Core ML 9 LUT8 ANE 24x24 cross-lingual retrieval matrix comparing full 2048d against Matryoshka 256d">
-  </picture>
-</p>
+The 24x24 cosine matrix at the top runs across RU, EN, ES, and RU-EN technical pairs in 48.1 ms on 913 ANE ops with 0% GPU. Core ML 9 LUT8 ANE hits 24/24 (100.0%) Recall@1 at 2048d and 23/24 (95.8%) at Matryoshka 256d for an 8x smaller vector index, while Core AI FP16 ANE hits 100.0% at 2048d, 1024d, and 256d.
 
 ### Document layout detection: Page Elements v3 (Core AI ANE FP16)
 
@@ -97,7 +93,7 @@ Testing 8-bit grouped-channel palettization (group size 32) head-to-head against
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/chart-lut8-split-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/chart-lut8-split-light.svg">
-    <img src="./assets/chart-lut8-split-light.svg" width="100%" alt="Core ML 9 LUT8 ANE vs Core AI FP16 ANE architectural split across Nemotron 1B, YOLOX 54M, and Pixtral 24L">
+    <img src="./assets/chart-lut8-split-light.svg" width="100%" alt="Core ML 9 LUT8 ANE vs Core AI FP16 ANE architectural split across Nemotron 1B, Page Elements v3, and Pixtral 24L">
   </picture>
 </p>
 
@@ -128,7 +124,7 @@ Evaluated on a custom 24-query Russian, English, and Spanish technical suite cov
 
 - Core AI offline ANE quantization: both INT8 and MLIR 8-bit LUT palettization (`coreai.lut_to_dense`) failed AOT ANE compilation with `aneCompileStatus=1` under `coreai-build 3610.5.4` across linear and 3x3 convolution layers.
 - Uncalibrated Core ML FP16 on Pixtral 24L: shrinks disk size to 419.9 MB at 189.9 ms, but deep ViT activations overflow to 316.8 max absolute error and -29.57 dB SNR. Calibrated Core AI FP16 is required.
-- Flattened YOLOX anchor concatenation: merging 21,504 anchors inside the ANE graph exceeds the 16,384 spatial axis limit; decoding `p3`, `p4`, and `p5` on the host restores full 100% ANE placement.
+- Flattened Page Elements v3 anchor concatenation: merging 21,504 anchors inside the ANE graph exceeds the 16,384 spatial axis limit; decoding `p3`, `p4`, and `p5` on the host restores full 100% ANE placement.
 
 ## Licenses
 

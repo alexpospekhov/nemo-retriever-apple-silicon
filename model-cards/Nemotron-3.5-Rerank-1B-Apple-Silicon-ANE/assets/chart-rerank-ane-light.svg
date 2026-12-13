@@ -29,20 +29,20 @@
   <rect x="612" y="110" width="540" height="252" rx="12" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.2"/>
   <text x="636" y="144" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#1f2328">48-Pair Parity vs PyTorch FP32 &amp; Footprint</text>
 
-  <rect x="636" y="164" width="238" height="84" rx="10" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.2"/>
+  <rect x="636" y="164" width="238" height="84" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.2"/>
   <text x="652" y="190" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="700" fill="#1a7f37">LUT8 COSINE PARITY</text>
   <text x="652" y="220" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="24" font-weight="700" fill="#1f2328">0.999986</text>
   <text x="652" y="240" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="15" fill="#57606a">36.86 dB SNR · MAE 0.044</text>
 
-  <rect x="890" y="164" width="238" height="84" rx="10" fill="#ddf4ff" stroke="#0969da" stroke-width="1.2"/>
+  <rect x="890" y="164" width="238" height="84" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.2"/>
   <text x="906" y="190" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="700" fill="#0969da">FP16 COSINE PARITY</text>
   <text x="906" y="220" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="24" font-weight="700" fill="#1f2328">0.999995</text>
   <text x="906" y="240" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="15" fill="#57606a">50.10 dB SNR · MAE 0.007</text>
 
   <rect x="636" y="264" width="492" height="82" rx="10" fill="#eef2f6" stroke="#d0d7de" stroke-width="1"/>
-  <text x="652" y="290" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="700" fill="#9a6700">SHIPPED WEIGHT FOOTPRINT (ZERO PICKLE)</text>
+  <text x="652" y="290" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="700" fill="#9a6700">SHIPPED WEIGHT FOOTPRINT</text>
   <text x="652" y="316" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#1f2328">878.6 MB LUT8 + 536.9 MB (512 MiB) vocab</text>
   <text x="652" y="336" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="15" fill="#57606a">1.99x smaller than FP16 · 62.5% vs 58.3% pairwise acc on 24 pairs</text>
 
-  <text x="48" y="400" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" fill="#57606a">Measured on Apple M3 Max 48 GB UMA (macOS 27.3 RC, Core ML 9 + Core AI 1.0 GA). Receipts: e009a &amp; e013.</text>
+  <text x="48" y="400" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" fill="#57606a">Measured synchronously on Apple M3 Max 48 GB (macOS 27.3 RC, Core ML 9 + Core AI 1.0 GA) vs PyTorch FP32.</text>
 </svg>

@@ -24,16 +24,16 @@ thumbnail: https://huggingface.co/alexpospekhov/Nemotron-3-Embed-1B-Apple-Silico
 # Nemotron-3-Embed-1B on Apple Neural Engine
 
 <p align="center">
-  <a href="https://github.com/alexpospekhov/nemo-retriever-apple-silicon">GitHub Code &amp; Scripts</a> |
-  <a href="https://huggingface.co/collections/alexpospekhov/nvidia-nemotron-retriever-on-apple-neural-engine-6b1e413f1c25be2686605b4d">HF Collection</a> |
+  <a href="https://github.com/alexpospekhov/nemo-retriever-apple-silicon">GitHub</a> |
+  <a href="https://huggingface.co/collections/alexpospekhov/nvidia-nemotron-retriever-on-apple-neural-engine-6b1e413f1c25be2686605b4d">Collection</a> |
   <a href="https://huggingface.co/nvidia/Nemotron-3-Embed-1B-BF16">Base Model</a> |
-  <a href="https://huggingface.co/papers/2612.02850">Paper (arXiv:2612.02850)</a>
+  <a href="https://huggingface.co/papers/2612.02850">Paper</a>
 </p>
 
 Native Apple Neural Engine conversions of [nvidia/Nemotron-3-Embed-1B-BF16](https://huggingface.co/nvidia/Nemotron-3-Embed-1B-BF16), a 1.14B parameter 16-layer Ministral3 dense retriever. Both included builds run 100% on the 16-core Apple Neural Engine with 0% Metal GPU usage, keeping the GPU idle for local LLM decoding. Core ML 9 8-bit grouped-channel palettization halves body weight size from 1,748.3 MB to 878.6 MB and runs at 47.2 ms median latency while preserving 100.0% Recall@1 across Russian, English, and Spanish queries.
 
-<img class="block dark:hidden" src="./assets/chart-lut8-split-light.svg" alt="Core ML 9 LUT8 ANE vs Core AI FP16 ANE architectural split" />
-<img class="hidden dark:block" src="./assets/chart-lut8-split-dark.svg" alt="Core ML 9 LUT8 ANE vs Core AI FP16 ANE architectural split" />
+<img class="block dark:hidden" src="./assets/demo-nemotron3-lut8-matrix-light.svg" alt="Live Nemotron-3-Embed-1B Core ML 9 LUT8 ANE 24x24 cross-lingual retrieval matrix comparing full 2048d against Matryoshka 256d" />
+<img class="hidden dark:block" src="./assets/demo-nemotron3-lut8-matrix-dark.svg" alt="Live Nemotron-3-Embed-1B Core ML 9 LUT8 ANE 24x24 cross-lingual retrieval matrix comparing full 2048d against Matryoshka 256d" />
 
 ## What changed during porting
 
@@ -56,8 +56,8 @@ Across 48 live corpus calls, Core ML 9 LUT8 ANE reaches 48.85 ms median latency 
 
 Truncating and L2-renormalizing the 2048-dimensional ANE output shrinks vector index storage on the 24-query suite, where 1 query equals 4.2% granularity. On Core AI FP16 ANE, Recall@1 holds at 100.0% for 2048d, 1024d, and 256d in the table below. On Core ML 9 LUT8 ANE at 48.1 ms live capture across 913 ANE ops and 0% GPU, Recall@1 hits 24/24 or 100.0% at 2048d and 23/24 or 95.8% at Matryoshka 256d for an 8x smaller vector database.
 
-<img class="block dark:hidden" src="./assets/demo-nemotron3-lut8-matrix-light.svg" alt="Live Nemotron-3-Embed-1B Core ML 9 LUT8 ANE 24x24 cross-lingual retrieval matrix comparing full 2048d against Matryoshka 256d" />
-<img class="hidden dark:block" src="./assets/demo-nemotron3-lut8-matrix-dark.svg" alt="Live Nemotron-3-Embed-1B Core ML 9 LUT8 ANE 24x24 cross-lingual retrieval matrix comparing full 2048d against Matryoshka 256d" />
+<img class="block dark:hidden" src="./assets/chart-lut8-split-light.svg" alt="Core ML 9 LUT8 ANE vs Core AI FP16 ANE architectural split" />
+<img class="hidden dark:block" src="./assets/chart-lut8-split-dark.svg" alt="Core ML 9 LUT8 ANE vs Core AI FP16 ANE architectural split" />
 
 Core AI FP16 ANE Matryoshka truncation sweep on the same 24-query RU/EN/ES corpus. The Core ML 9 LUT8 matrix above hits 100.0% at 2048d and 95.8% at 256d at 48.1 ms live pass vs 47.2 ms standalone median.
 
@@ -101,7 +101,7 @@ Core ML 9 LUT8 runs on macOS 15+, while the optional Core AI .h15c.aimodelc bund
 
 - Core AI weight INT8 quantization and MLIR 8-bit LUT palettization fail offline ANE compilation (`aneCompileStatus=1`) under `coreai-build 3610.5.4`. Use Core ML 9 LUT8 for 1.99x smaller size and 1.76x higher ANE speed, or Core AI FP16 when 0.999972 cosine fidelity is required.
 - Sequence length is fixed to 256 tokens; longer passages require chunking or a separate static bucket export.
-- Ships compiled Apple Silicon packages, raw FP16 embedding sidecar, and tokenizer JSON only; zero pickle files.
+- Ships compiled Apple Silicon packages, raw FP16 embedding sidecar, and tokenizer JSON with SHA256SUMS verification.
 
 ## Credits and license
 

@@ -23,8 +23,8 @@ thumbnail: https://huggingface.co/alexpospekhov/Nemotron-Page-Elements-v3-Apple-
 # Nemotron Page Elements v3 on Apple Neural Engine
 
 <p align="center">
-  <a href="https://github.com/alexpospekhov/nemo-retriever-apple-silicon">GitHub Code &amp; Scripts</a> |
-  <a href="https://huggingface.co/collections/alexpospekhov/nvidia-nemotron-retriever-on-apple-neural-engine-6b1e413f1c25be2686605b4d">HF Collection</a> |
+  <a href="https://github.com/alexpospekhov/nemo-retriever-apple-silicon">GitHub</a> |
+  <a href="https://huggingface.co/collections/alexpospekhov/nvidia-nemotron-retriever-on-apple-neural-engine-6b1e413f1c25be2686605b4d">Collection</a> |
   <a href="https://huggingface.co/nvidia/nemotron-page-elements-v3">Base Model</a>
 </p>
 
@@ -50,8 +50,8 @@ Recorded synchronously on Apple M3 Max (48 GB unified memory, macOS 27.3 RC) at 
 
 Core AI ANE FP16 reaches 0.999921 cosine similarity vs FP32, compiles into 1 fused ANE region, and runs 2.21x faster than M3 Max GPU FP16 and 2.39x faster than Core ML 9 8-bit palettized ANE. On real arXiv 2406.08085 page 3 (49.2 ms live single page vs 42.5 ms 20-iteration warmed median), ANE matches PyTorch FP32 across all 6/6 detections at >= 0.40 confidence (4 layout classes: chart, table, title, text) with IoU 0.973 to 0.998 and score delta under 0.007.
 
-<img class="block dark:hidden" src="./assets/chart-lut8-split-light.svg" alt="Core AI FP16 ANE vs Core ML 9 LUT8 ANE benchmark showing YOLOX 54M 2.39x speedup" />
-<img class="hidden dark:block" src="./assets/chart-lut8-split-dark.svg" alt="Core AI FP16 ANE vs Core ML 9 LUT8 ANE benchmark showing YOLOX 54M 2.39x speedup" />
+<img class="block dark:hidden" src="./assets/chart-lut8-split-light.svg" alt="Core AI FP16 ANE vs Core ML 9 LUT8 ANE benchmark showing Page Elements v3 2.39x speedup" />
+<img class="hidden dark:block" src="./assets/chart-lut8-split-dark.svg" alt="Core AI FP16 ANE vs Core ML 9 LUT8 ANE benchmark showing Page Elements v3 2.39x speedup" />
 
 ## Quickstart
 
@@ -79,7 +79,7 @@ Run with USE_OS_COREAI=1 on M3 Max (h15c, macOS 27.3+) and coreai-core 1.0.0. St
 
 - Core AI weight INT8 quantization and 8-bit LUT palettization fail offline ANE compilation (`aneCompileStatus=1`) on 3x3 convolutions under coreai-build 3610.5.4.
 - Core ML 9 8-bit grouped-channel palettization shrinks disk size to 55.0 MB, but spills 11 ops to GPU and 2 to CPU, slowing latency to 101.45 ms and dropping SNR to 16.50 dB (0.988974 cosine). Use Core AI ANE FP16 for layout detection.
-- Ships compiled Core AI .h15c.aimodelc packages only; zero pickle files.
+- Ships compiled Core AI .h15c.aimodelc packages with SHA256SUMS verification.
 
 ## Credits and license
 

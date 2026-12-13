@@ -1,13 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" role="img">
   <title>Core ML 9 LUT8 ANE vs Core AI FP16 ANE Architectural Split</title>
-  <desc>Two opposite Apple Neural Engine regimes across 1B BC1S transformers, 54M YOLOX CNN, and 24-layer Pixtral vision transformer.</desc>
+  <desc>Two opposite Apple Neural Engine regimes across 1B BC1S transformers, 54M 3x3 layout detector, and 24-layer Pixtral vision transformer.</desc>
   <rect x="1" y="1" width="1198" height="678" rx="16" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
   <text x="48.0" y="52.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="32" font-weight="700" fill="#e6edf3" text-anchor="start">Core ML 9 LUT8 ANE vs Core AI FP16 ANE: Two Regimes</text>
   <text x="48.0" y="82.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#8b949e" text-anchor="start">Bandwidth-bound 1x1 BC1S transformers win in Core ML 9 LUT8; 3x3 CNN &amp; 24L ViT win in calibrated Core AI FP16.</text>
   <rect x="48" y="108" width="1104" height="252" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
   <rect x="48" y="108" width="6" height="252" rx="3" fill="#3fb950"/>
-  <rect x="70.0" y="124.0" width="592.0" height="32.0" rx="16.0" fill="#12261e" stroke="#3fb950" stroke-width="1.2"/>
-  <text x="366.0" y="145.4" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="600" fill="#3fb950" text-anchor="middle">REGIME 1: 1x1 BC1S TRANSFORMERS -&gt; CORE ML 9 LUT8 ANE WINS</text>
+  <text x="70" y="145.4" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="600" fill="#3fb950" text-anchor="start">REGIME 1: 1x1 BC1S TRANSFORMERS -&gt; CORE ML 9 LUT8 ANE WINS</text>
   <text x="722.0" y="146.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="700" fill="#8b949e" text-anchor="start">SIZE, PLACEMENT &amp; FIDELITY</text>
   <text x="70.0" y="198.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#e6edf3" text-anchor="start">Nemotron-3-Embed-1B</text>
   <text x="70.0" y="222.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="15" font-weight="500" fill="#8b949e" text-anchor="start">1.14B 16L BC1S · 1,748 -&gt; 878.6 MB</text>
@@ -31,11 +30,10 @@
   <text x="722.0" y="319.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="600" fill="#3fb950" text-anchor="start">878.6 MB · 909 ANE · 2.21x · cos 0.99999</text>
   <rect x="48" y="380" width="1104" height="252" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
   <rect x="48" y="380" width="6" height="252" rx="3" fill="#58a6ff"/>
-  <rect x="70.0" y="396.0" width="622.0" height="32.0" rx="16.0" fill="#122138" stroke="#58a6ff" stroke-width="1.2"/>
-  <text x="381.0" y="417.4" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="600" fill="#58a6ff" text-anchor="middle">REGIME 2: 3x3 CNN &amp; 24L VIT -&gt; CALIBRATED CORE AI FP16 WINS</text>
+  <text x="70" y="417.4" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="600" fill="#58a6ff" text-anchor="start">REGIME 2: 3x3 CNN &amp; 24L VIT -&gt; CALIBRATED CORE AI FP16 WINS</text>
   <text x="722.0" y="418.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="700" fill="#8b949e" text-anchor="start">SIZE, PLACEMENT &amp; FIDELITY</text>
   <text x="70.0" y="470.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#e6edf3" text-anchor="start">Page Elements v3</text>
-  <text x="70.0" y="494.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="15" font-weight="500" fill="#8b949e" text-anchor="start">54.15M YOLOX 3x3 · 1024x1024</text>
+  <text x="70.0" y="494.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="15" font-weight="500" fill="#8b949e" text-anchor="start">54.15M 3x3 detector · 1024x1024</text>
   <rect x="344.0" y="446" width="356.0" height="26" rx="5" fill="#21262d"/>
   <rect x="344.0" y="446" width="57.1" height="26" rx="5" fill="#58a6ff"/>
   <text x="409.1" y="465.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="700" fill="#e6edf3" text-anchor="start">Core AI FP16: 42.5 ms</text>

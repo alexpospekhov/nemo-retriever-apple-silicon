@@ -24,19 +24,16 @@ thumbnail: https://huggingface.co/alexpospekhov/Nemotron-3.5-Rerank-1B-Apple-Sil
 # Nemotron-3.5-Rerank-1B on Apple Neural Engine
 
 <p align="center">
-  <a href="https://github.com/alexpospekhov/nemo-retriever-apple-silicon">GitHub Code &amp; Scripts</a> |
-  <a href="https://huggingface.co/collections/alexpospekhov/nvidia-nemotron-retriever-on-apple-neural-engine-6b1e413f1c25be2686605b4d">HF Collection</a> |
+  <a href="https://github.com/alexpospekhov/nemo-retriever-apple-silicon">GitHub</a> |
+  <a href="https://huggingface.co/collections/alexpospekhov/nvidia-nemotron-retriever-on-apple-neural-engine-6b1e413f1c25be2686605b4d">Collection</a> |
   <a href="https://huggingface.co/nvidia/Nemotron-3.5-Rerank-1B-BF16">Base Model</a> |
-  <a href="https://huggingface.co/papers/2612.02850">Paper (arXiv:2612.02850)</a>
+  <a href="https://huggingface.co/papers/2612.02850">Paper</a>
 </p>
 
 Native Apple Neural Engine conversions of the text cross-encoder from [nvidia/Nemotron-3.5-Rerank-1B-BF16](https://huggingface.co/nvidia/Nemotron-3.5-Rerank-1B-BF16), combining the 16-layer Ministral3 backbone and linear relevance head score.weight. Both builds run 100% on the 16-core Apple Neural Engine with 0% Metal GPU usage. The Core ML 9 8-bit palettized build cuts body weight size from 1,748.3 MB to 878.6 MB and runs at 47.2 ms median latency while preserving 0.999986 cosine parity with FP32 across 48 pairs.
 
 <img class="block dark:hidden" src="./assets/chart-rerank-ane-light.svg" alt="Nemotron-3.5-Rerank-1B M3 Max ANE latency, 48-pair cosine parity, and footprint" />
 <img class="hidden dark:block" src="./assets/chart-rerank-ane-dark.svg" alt="Nemotron-3.5-Rerank-1B M3 Max ANE latency, 48-pair cosine parity, and footprint" />
-
-<img class="block dark:hidden" src="./assets/chart-lut8-split-light.svg" alt="Core ML 9 LUT8 ANE vs Core AI FP16 ANE architectural split" />
-<img class="hidden dark:block" src="./assets/chart-lut8-split-dark.svg" alt="Core ML 9 LUT8 ANE vs Core AI FP16 ANE architectural split" />
 
 ## What changed during porting
 
@@ -86,7 +83,7 @@ Format pairs as `query: {q}\n\npassage: {d}` with `add_special_tokens=False` to 
 - Passing default add_special_tokens=True (injecting BOS/EOS) or the older v1 question/passage separator silently collapses relevance logits without raising an error.
 - Static sequence bucket is pinned to 256 tokens; longer documents require chunking or a separate 512-token AOT export.
 - This package exports the text cross-encoder branch (language_model plus score.weight). Multimodal image reranking requires matching Rerank-1B vision weights (not interchangeable with the Embed-1B vision tower without weight verification).
-- Ships compiled Core ML and Core AI packages, raw FP16 embedding sidecar, and tokenizer JSON only; zero pickle files.
+- Ships compiled Core ML and Core AI packages, raw FP16 embedding sidecar, and tokenizer JSON with SHA256SUMS verification.
 
 ## Credits and license
 

@@ -23,19 +23,16 @@ thumbnail: https://huggingface.co/alexpospekhov/Nemotron-3.5-Vision-Apple-Silico
 # Nemotron-3.5-Embed-1B Pixtral vision tower on Apple Silicon
 
 <p align="center">
-  <a href="https://github.com/alexpospekhov/nemo-retriever-apple-silicon">GitHub Code &amp; Scripts</a> |
-  <a href="https://huggingface.co/collections/alexpospekhov/nvidia-nemotron-retriever-on-apple-neural-engine-6b1e413f1c25be2686605b4d">HF Collection</a> |
+  <a href="https://github.com/alexpospekhov/nemo-retriever-apple-silicon">GitHub</a> |
+  <a href="https://huggingface.co/collections/alexpospekhov/nvidia-nemotron-retriever-on-apple-neural-engine-6b1e413f1c25be2686605b4d">Collection</a> |
   <a href="https://huggingface.co/nvidia/Nemotron-3.5-Embed-1B-BF16">Base Model</a> |
-  <a href="https://huggingface.co/papers/2612.02850">Paper (arXiv:2612.02850)</a>
+  <a href="https://huggingface.co/papers/2612.02850">Paper</a>
 </p>
 
 Native Apple Core AI conversion of the 24-layer Pixtral vision tower and spatial-merge multimodal projector (413.79M parameters) from [nvidia/Nemotron-3.5-Embed-1B-BF16](https://huggingface.co/nvidia/Nemotron-3.5-Embed-1B-BF16). Encodes a 448x448 document page into 256 merged 2048-dimensional BC1S visual tokens that feed into the S=256 ANE Ministral3 backbone with 0% Metal GPU contention.
 
 <img class="block dark:hidden" src="./assets/chart-vision-ane-light.svg" alt="Nemotron-3.5 Pixtral 24L Vision calibrated FP16 ANE vs GPU vs rejected Core ML LUT8 ablation" />
 <img class="hidden dark:block" src="./assets/chart-vision-ane-dark.svg" alt="Nemotron-3.5 Pixtral 24L Vision calibrated FP16 ANE vs GPU vs rejected Core ML LUT8 ablation" />
-
-<img class="block dark:hidden" src="./assets/chart-lut8-split-light.svg" alt="Core ML 9 LUT8 ANE vs Core AI calibrated FP16 ANE split showing Pixtral 24L overflow" />
-<img class="hidden dark:block" src="./assets/chart-lut8-split-dark.svg" alt="Core ML 9 LUT8 ANE vs Core AI calibrated FP16 ANE split showing Pixtral 24L overflow" />
 
 ## What changed during porting
 
@@ -81,7 +78,7 @@ Run with USE_OS_COREAI=1 on M3 Max (h15c, macOS 27.3+) and coreai-core 1.0.0. St
 - Uncalibrated Core ML 9 8-bit palettization shrinks disk size to 419.9 MB and cuts latency to 189.9 ms (1,123 ANE / 51 GPU ops), but uncalibrated FP16 casting overflows deep 24-layer Pixtral activations to 316.8 max absolute error, -29.57 dB SNR, and 0.1709 cosine. Calibrated Core AI FP16 is mandatory for this 24-layer ViT.
 - Input bucket is fixed to 448x448 (32x32 patches merged 2x2 into 256 tokens). Higher resolutions such as 896x896 require a separate static export.
 - Normalize RGB inputs on the host with Pixtral CLIP statistics (mean 0.48145, 0.45783, 0.40821; std 0.26863, 0.26130, 0.27578) before inference.
-- Ships compiled Core AI .h15c.aimodelc packages and processor_config.json only; zero pickle files.
+- Ships compiled Core AI .h15c.aimodelc packages and processor_config.json with SHA256SUMS verification.
 
 ## Credits and license
 

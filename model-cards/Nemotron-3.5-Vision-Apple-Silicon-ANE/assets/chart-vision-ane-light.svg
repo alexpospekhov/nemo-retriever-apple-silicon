@@ -43,5 +43,5 @@
   <rect x="72" y="346" width="1056" height="26" rx="6" fill="#ffebe9"/>
   <text x="86" y="364" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="600" fill="#cf222e">Uncalibrated FP16 ANE overflows to NaN (&gt;65,504); calibrated FP16 dynamic-range scaling eliminates NaNs completely.</text>
 
-  <text x="48" y="408" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" fill="#57606a">Measured on Apple M3 Max 48 GB UMA (macOS 27.3 RC, Core AI 1.0 GA + Core ML 9). Receipts: e012, e014 &amp; FP64 oracle e009c.</text>
+  <text x="48" y="408" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" fill="#57606a">Measured synchronously on Apple M3 Max 48 GB (macOS 27.3 RC, Core AI 1.0 GA + Core ML 9) vs PyTorch FP32.</text>
 </svg>
