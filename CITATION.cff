@@ -11,6 +11,26 @@ url: "https://github.com/alexpospekhov/nemo-retriever-apple-silicon"
 license: Apache-2.0
 version: "1.0.0"
 date-released: "2026-12-13"
+doi: "10.5281/zenodo.25154472"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25154472"
+    description: "Zenodo archive of v1.0.0 source code"
+  - type: doi
+    value: "10.5281/zenodo.25154471"
+    description: "Zenodo concept DOI (all versions)"
+  - type: doi
+    value: "10.57967/hf/12396"
+    description: "Hugging Face weights: Nemotron-3-Embed-1B-Apple-Silicon-ANE"
+  - type: doi
+    value: "10.57967/hf/12393"
+    description: "Hugging Face weights: Nemotron-3.5-Rerank-1B-Apple-Silicon-ANE"
+  - type: doi
+    value: "10.57967/hf/12397"
+    description: "Hugging Face weights: Nemotron-3.5-Vision-Apple-Silicon-ANE"
+  - type: doi
+    value: "10.57967/hf/12398"
+    description: "Hugging Face weights: Nemotron-Page-Elements-v3-Apple-Silicon-ANE"
 keywords:
   - apple-silicon
   - apple-neural-engine
