@@ -17,11 +17,22 @@ tags:
   - pixtral
   - vision-encoder
   - multimodal-embedding
+thumbnail: https://huggingface.co/alexpospekhov/Nemotron-3.5-Vision-Apple-Silicon-ANE/resolve/main/assets/thumbnail.png
 ---
 
 # Nemotron-3.5-Embed-1B Pixtral vision tower on Apple Silicon
 
+<p align="center">
+  <a href="https://github.com/alexpospekhov/nemo-retriever-apple-silicon">GitHub Code &amp; Scripts</a> |
+  <a href="https://huggingface.co/collections/alexpospekhov/nvidia-nemotron-retriever-on-apple-neural-engine-6b1e413f1c25be2686605b4d">HF Collection</a> |
+  <a href="https://huggingface.co/nvidia/Nemotron-3.5-Embed-1B-BF16">Base Model</a> |
+  <a href="https://huggingface.co/papers/2612.02850">Paper (arXiv:2612.02850)</a>
+</p>
+
 Native Apple Core AI conversion of the 24-layer Pixtral vision tower and spatial-merge multimodal projector (413.79M parameters) from [nvidia/Nemotron-3.5-Embed-1B-BF16](https://huggingface.co/nvidia/Nemotron-3.5-Embed-1B-BF16). Encodes a 448x448 document page into 256 merged 2048-dimensional BC1S visual tokens that feed into the S=256 ANE Ministral3 backbone with 0% Metal GPU contention.
+
+<img class="block dark:hidden" src="./assets/chart-vision-ane-light.svg" alt="Nemotron-3.5 Pixtral 24L Vision calibrated FP16 ANE vs GPU vs rejected Core ML LUT8 ablation" />
+<img class="hidden dark:block" src="./assets/chart-vision-ane-dark.svg" alt="Nemotron-3.5 Pixtral 24L Vision calibrated FP16 ANE vs GPU vs rejected Core ML LUT8 ablation" />
 
 <img class="block dark:hidden" src="./assets/chart-lut8-split-light.svg" alt="Core ML 9 LUT8 ANE vs Core AI calibrated FP16 ANE split showing Pixtral 24L overflow" />
 <img class="hidden dark:block" src="./assets/chart-lut8-split-dark.svg" alt="Core ML 9 LUT8 ANE vs Core AI calibrated FP16 ANE split showing Pixtral 24L overflow" />
@@ -79,7 +90,7 @@ Original model and trained weights by NVIDIA Corporation ([nvidia/Nemotron-3.5-E
 ```bibtex
 @misc{nvidia2026nemotron35embed,
   title  = {Nemotron-3.5-Embed-1B: Unified multimodal document and text embeddings},
-  author = {NVIDIA NeMo Retriever Team},
+  author = {NVIDIA Nemotron Retriever Team},
   year   = {2026},
   url    = {https://huggingface.co/nvidia/Nemotron-3.5-Embed-1B-BF16}
 }

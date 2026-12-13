@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" width="1200" height="430" role="img">
+  <title>Nemotron-3.5-Rerank-1B on Apple M3 Max ANE: Core ML 9 LUT8 vs Core AI FP16</title>
+  <desc>Measured M3 Max h15c ANE latency, bundle size, and FP64/FP32 cosine parity for Nemotron-3.5-Rerank-1B-BF16.</desc>
+  <rect x="1" y="1" width="1198" height="428" rx="18" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <text x="48" y="54" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#1f2328">Nemotron-3.5-Rerank-1B on M3 Max ANE</text>
+  <text x="48" y="86" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#57606a">1.14B 16-layer BC1S cross-encoder (seq 256) · 100% h15c Apple Neural Engine, 0% Metal GPU</text>
+
+  <!-- Left panel: Latency bars -->
+  <rect x="48" y="110" width="540" height="252" rx="12" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.2"/>
+  <text x="72" y="144" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#1f2328">Median Latency per Pair (lower is faster)</text>
+
+  <text x="72" y="182" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#1f2328">Core ML 9 LUT8 ANE (878.6 MB)</text>
+  <rect x="72" y="192" width="492" height="32" rx="6" fill="#eaeef2"/>
+  <rect x="72" y="192" width="222" height="32" rx="6" fill="#1a7f37"/>
+  <text x="86" y="214" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18" font-weight="700" fill="#ffffff">47.2 ms · 2.21x</text>
+  <text x="308" y="214" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="600" fill="#1a7f37">909 ANE ops · 0 GPU</text>
+
+  <text x="72" y="256" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#1f2328">Core ML 9 LUT8 (48-pair live eval)</text>
+  <rect x="72" y="266" width="492" height="32" rx="6" fill="#eaeef2"/>
+  <rect x="72" y="266" width="239" height="32" rx="6" fill="#0969da"/>
+  <text x="86" y="288" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18" font-weight="700" fill="#ffffff">50.7 ms · 1.74x</text>
+  <text x="324" y="288" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="600" fill="#57606a">vs 88.0 ms FP16</text>
+
+  <text x="72" y="330" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#1f2328">Core AI 1.0 GA FP16 ANE (1,748 MB)</text>
+  <rect x="72" y="340" width="492" height="10" rx="5" fill="#6e7781"/>
+  <text x="456" y="330" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#57606a">104.2 ms</text>
+
+  <!-- Right panel: Fidelity & Size cards -->
+  <rect x="612" y="110" width="540" height="252" rx="12" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.2"/>
+  <text x="636" y="144" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#1f2328">48-Pair Parity vs PyTorch FP32 &amp; Footprint</text>
+
+  <rect x="636" y="164" width="238" height="84" rx="10" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.2"/>
+  <text x="652" y="190" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="700" fill="#1a7f37">LUT8 COSINE PARITY</text>
+  <text x="652" y="220" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="24" font-weight="700" fill="#1f2328">0.999986</text>
+  <text x="652" y="240" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="15" fill="#57606a">36.86 dB SNR · MAE 0.044</text>
+
+  <rect x="890" y="164" width="238" height="84" rx="10" fill="#ddf4ff" stroke="#0969da" stroke-width="1.2"/>
+  <text x="906" y="190" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="700" fill="#0969da">FP16 COSINE PARITY</text>
+  <text x="906" y="220" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="24" font-weight="700" fill="#1f2328">0.999995</text>
+  <text x="906" y="240" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="15" fill="#57606a">50.10 dB SNR · MAE 0.007</text>
+
+  <rect x="636" y="264" width="492" height="82" rx="10" fill="#eef2f6" stroke="#d0d7de" stroke-width="1"/>
+  <text x="652" y="290" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="700" fill="#9a6700">SHIPPED WEIGHT FOOTPRINT (ZERO PICKLE)</text>
+  <text x="652" y="316" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#1f2328">878.6 MB LUT8 + 536.9 MB (512 MiB) vocab</text>
+  <text x="652" y="336" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="15" fill="#57606a">1.99x smaller than FP16 · 62.5% vs 58.3% pairwise acc on 24 pairs</text>
+
+  <text x="48" y="400" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" fill="#57606a">Measured on Apple M3 Max 48 GB UMA (macOS 27.3 RC, Core ML 9 + Core AI 1.0 GA). Receipts: e009a &amp; e013.</text>
+</svg>

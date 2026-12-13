@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 390" width="1200" height="390" role="img">
-  <title>NeMo Retriever on Apple Neural Engine</title>
+  <title>NVIDIA Nemotron Retriever on Apple Neural Engine</title>
   <desc>Nemotron-3/3.5 Embed, Rerank, Vision, and Page Elements v3 at 100% ANE and 0% GPU.</desc>
   <rect x="1" y="1" width="1198" height="388" rx="18" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
-  <rect x="48.0" y="34.0" width="256.0" height="32.0" rx="16.0" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.2"/>
-  <text x="176.0" y="55.4" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="600" fill="#1a7f37" text-anchor="middle">4 NEMO RETRIEVER PORTS</text>
-  <rect x="318.0" y="34.0" width="274.0" height="32.0" rx="16.0" fill="#ddf4ff" stroke="#0969da" stroke-width="1.2"/>
-  <text x="455.0" y="55.4" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="600" fill="#0969da" text-anchor="middle">100% APPLE NEURAL ENGINE</text>
-  <rect x="606.0" y="34.0" width="218.0" height="32.0" rx="16.0" fill="#fff8c5" stroke="#9a6700" stroke-width="1.2"/>
-  <text x="715.0" y="55.4" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="600" fill="#9a6700" text-anchor="middle">0% GPU · 0 PICKLE</text>
-  <text x="48.0" y="126.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="46" font-weight="700" fill="#1f2328" text-anchor="start">NeMo Retriever on Apple Neural Engine</text>
+  <rect x="48.0" y="34.0" width="298.0" height="32.0" rx="16.0" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.2"/>
+  <text x="197.0" y="55.4" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="600" fill="#1a7f37" text-anchor="middle">4 NEMOTRON RETRIEVER PORTS</text>
+  <rect x="360.0" y="34.0" width="274.0" height="32.0" rx="16.0" fill="#ddf4ff" stroke="#0969da" stroke-width="1.2"/>
+  <text x="497.0" y="55.4" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="600" fill="#0969da" text-anchor="middle">100% APPLE NEURAL ENGINE</text>
+  <rect x="648.0" y="34.0" width="218.0" height="32.0" rx="16.0" fill="#fff8c5" stroke="#9a6700" stroke-width="1.2"/>
+  <text x="757.0" y="55.4" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="600" fill="#9a6700" text-anchor="middle">0% GPU · 0 PICKLE</text>
+  <text x="48.0" y="126.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="44" font-weight="700" fill="#1f2328" text-anchor="start">Nemotron Retriever on Apple Neural Engine</text>
   <text x="48.0" y="164.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#59636e" text-anchor="start">Nemotron-3/3.5 Embed, Rerank, Vision, and Page Elements v3 at 100% ANE and 0% GPU.</text>
   <rect x="48" y="192" width="354" height="120" rx="12" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
   <rect x="48" y="192" width="6" height="120" rx="3" fill="#1a7f37"/>
@@ -19,7 +19,7 @@
   <rect x="422" y="192" width="6" height="120" rx="3" fill="#0969da"/>
   <text x="444.0" y="224.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#0969da" text-anchor="start">PAGE ELEMENTS V3</text>
   <text x="444.0" y="264.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="26" font-weight="700" fill="#1f2328" text-anchor="start">42.5 ms · 111 MB</text>
-  <text x="444.0" y="294.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#59636e" text-anchor="start">Core AI FP16 · 6/6 arXiv classes</text>
+  <text x="444.0" y="294.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#59636e" text-anchor="start">Core AI FP16 · 6/6 arXiv boxes</text>
   <rect x="796" y="192" width="354" height="120" rx="12" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
   <rect x="796" y="192" width="6" height="120" rx="3" fill="#9a6700"/>
   <text x="818.0" y="224.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#9a6700" text-anchor="start">NEMOTRON-3.5 VISION</text>

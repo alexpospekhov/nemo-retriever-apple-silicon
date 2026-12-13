@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg">
-    <img src="./assets/hero-light.svg" width="100%" alt="NVIDIA NeMo Retriever on Apple Neural Engine: Nemotron-3/3.5 Embed, Rerank, Vision, and Page Elements v3 at 100% ANE and 0% GPU">
+    <img src="./assets/hero-light.svg" width="100%" alt="NVIDIA Nemotron Retriever on Apple Neural Engine: Nemotron-3/3.5 Embed, Rerank, Vision, and Page Elements v3 at 100% ANE and 0% GPU">
   </picture>
 </p>
 
@@ -22,9 +22,9 @@
   <a href="#licenses">Licenses</a>
 </p>
 
-# NVIDIA NeMo Retriever on Apple Neural Engine
+# NVIDIA Nemotron Retriever on Apple Neural Engine
 
-Native Apple Neural Engine ports of four NVIDIA NeMo Retriever models for multilingual RAG, cross-encoder reranking, multimodal document vision, and layout detection: Nemotron-3-Embed-1B, Nemotron-3.5-Rerank-1B, Nemotron-3.5 Vision, and Page Elements v3. Every build runs 100% on the 16-core Apple Neural Engine with 0% Metal GPU usage, keeping the GPU free for local LLM decoding on unified memory Macs.
+Native Apple Neural Engine ports of four NVIDIA Nemotron Retriever models for multilingual RAG, cross-encoder reranking, multimodal document vision, and layout detection: Nemotron-3-Embed-1B, Nemotron-3.5-Rerank-1B, Nemotron-3.5 Vision, and Page Elements v3. Every build runs 100% on the 16-core Apple Neural Engine with 0% Metal GPU usage, keeping the GPU free for local LLM decoding on unified memory Macs.
 
 All outputs were verified against upstream PyTorch FP32 references using independent IEEE-754 float64 cosine similarity and SNR checks, plus live end-to-end tests on a 24-query RU, EN, and ES technical retrieval suite and a real arXiv PDF page. Every package ships with zero CUDA dependencies and zero pickle weight files.
 
@@ -39,7 +39,7 @@ All measurements were recorded synchronously on one MacBook Pro (Mac15,9, Apple 
 | [Nemotron-3.5 Vision](./model-cards/Nemotron-3.5-Vision-Apple-Silicon-ANE/README.md) | Core AI ANE FP16 | 832.4 | 247.6 | 0.999792 |
 | [Page Elements v3](./model-cards/Nemotron-Page-Elements-v3-Apple-Silicon-ANE/README.md) | Core AI ANE FP16 | 111.3 | 42.5 | 0.999921 |
 
-Static input buckets: sequence length 256 for Nemotron-3-Embed-1B and Nemotron-3.5-Rerank-1B (878.6 MB compiled transformer bodies plus each package's 512 MiB mmap FP16 token sidecar), 448x448 for the 413.79M Pixtral 24L vision tower, and 1024x1024 for Page Elements v3. Both 1B text packages also include Core AI ANE FP16 builds (1,748.3 MB body; 83.1 ms embed at 0.999972 cosine, 104.2 ms standalone / 88.0 ms 48-pair rerank at 0.999995 cosine).
+Static input buckets: sequence length 256 for Nemotron-3-Embed-1B and Nemotron-3.5-Rerank-1B (878.6 MB compiled transformer bodies plus each package's 536.9 MB (512 MiB) mmap FP16 token sidecar), 448x448 for the 413.79M Pixtral 24L vision tower, and 1024x1024 for Page Elements v3. Both 1B text packages also include Core AI ANE FP16 builds (1,748.3 MB body; 83.1 ms embed at 0.999972 cosine, 104.2 ms standalone / 88.0 ms 48-pair rerank at 0.999995 cosine).
 
 ## Quickstart
 
@@ -83,7 +83,7 @@ Live 24x24 cosine similarity matrix across RU, EN, ES, and RU-EN pairs measured 
 
 ### Document layout detection: Page Elements v3 (Core AI ANE FP16)
 
-Nemotron Page Elements v3 runs on 100% ANE in 49.2 ms on arXiv:2406.08085 page 3 (1024x1024), matching PyTorch FP32 across 6/6 layout classes with IoU 0.973 to 0.998 and max score delta 0.0069.
+Nemotron Page Elements v3 runs on 100% ANE in 49.2 ms on a live single page of arXiv:2406.08085 p. 3 (1024x1024; 42.5 ms 20-iteration warmed median), matching PyTorch FP32 across all 6/6 detections at >= 0.40 confidence (4 layout classes: chart, table, title, text) with IoU 0.973 to 0.998 and max score delta 0.0069.
 
 <p align="center">
   <img src="./assets/showcase-yolox-ane-arxiv.png" width="100%" alt="Live nemotron-page-elements-v3 Core AI FP16 ANE detections on arXiv 2406.08085 page 3 matching PyTorch FP32">
@@ -101,7 +101,7 @@ Testing 8-bit grouped-channel palettization (group size 32) head-to-head against
   </picture>
 </p>
 
-On memory-bandwidth-bound 1x1 BC1S transformers, Core ML 9 LUT8 wins decisively. Both Nemotron-3-Embed-1B and Nemotron-3.5-Rerank-1B drop in transformer body size from 1,748.3 MB to 878.6 MB, a 1.99x body reduction (1.42 GB for the LUT8 body plus 512 MiB mmap token sidecar; each HF repo also packages the 1,748.3 MB Core AI FP16 build). Latency drops to 47.2 ms across 913 and 909 pure ANE ops with 0 GPU and 0 CPU ops in `MLComputePlan`.
+On memory-bandwidth-bound 1x1 BC1S transformers, Core ML 9 LUT8 wins decisively. Both Nemotron-3-Embed-1B and Nemotron-3.5-Rerank-1B drop in transformer body size from 1,748.3 MB to 878.6 MB, a 1.99x body reduction (1.42 GB for the LUT8 body plus 536.9 MB (512 MiB) mmap token sidecar; each HF repo also packages the 1,748.3 MB Core AI FP16 build). Latency drops to 47.2 ms across 913 and 909 pure ANE ops with 0 GPU and 0 CPU ops in `MLComputePlan`.
 
 On compute-bound 3x3 convolutions and deep vision transformers, calibrated Core AI FP16 wins. Page Elements v3 slows from 42.5 ms to 101.5 ms and drops from 37.98 dB to 16.50 dB in Core ML 9 LUT8 as 11 ops spill to GPU. Pixtral 24L overflows under uncalibrated Core ML FP16 casting to 0.1709 cosine and -29.57 dB SNR, while Core AI calibrated FP16 holds 0.999792 cosine on ANE and 0.999996 on GPU.
 
@@ -120,7 +120,7 @@ Evaluated on a custom 24-query Russian, English, and Spanish technical suite cov
 
 ## Porting techniques
 
-1. Zero-copy token sidecars: externalizing each 131,072 x 2,048 FP16 token table into a 512 MiB memory-mapped binary file removes ANE gather bottlenecks on Nemotron-3-Embed-1B and Nemotron-3.5-Rerank-1B.
+1. Zero-copy token sidecars: externalizing each 131,072 x 2,048 FP16 token table into a 536.9 MB (512 MiB) memory-mapped binary file removes ANE gather bottlenecks on Nemotron-3-Embed-1B and Nemotron-3.5-Rerank-1B.
 2. ANE-native BC1S 1x1 layout: converting bidirectional Ministral3 blocks to `[1, C, 1, S]` convolutions with precomputed RoPE tables eliminates CPU fallbacks across all 909 to 913 ops.
 3. Three-scale FPN head export: exporting Page Elements v3 as separate `p3`, `p4`, and `p5` feature pyramids avoids the 16,384 ANE axis ceiling on flattened 21,504-anchor tensors.
 

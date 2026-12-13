@@ -18,9 +18,17 @@ tags:
   - text-embeddings
   - matryoshka
   - rag
+thumbnail: https://huggingface.co/alexpospekhov/Nemotron-3-Embed-1B-Apple-Silicon-ANE/resolve/main/assets/thumbnail.png
 ---
 
 # Nemotron-3-Embed-1B on Apple Neural Engine
+
+<p align="center">
+  <a href="https://github.com/alexpospekhov/nemo-retriever-apple-silicon">GitHub Code &amp; Scripts</a> |
+  <a href="https://huggingface.co/collections/alexpospekhov/nvidia-nemotron-retriever-on-apple-neural-engine-6b1e413f1c25be2686605b4d">HF Collection</a> |
+  <a href="https://huggingface.co/nvidia/Nemotron-3-Embed-1B-BF16">Base Model</a> |
+  <a href="https://huggingface.co/papers/2612.02850">Paper (arXiv:2612.02850)</a>
+</p>
 
 Native Apple Neural Engine conversions of [nvidia/Nemotron-3-Embed-1B-BF16](https://huggingface.co/nvidia/Nemotron-3-Embed-1B-BF16), a 1.14B parameter 16-layer Ministral3 dense retriever. Both included builds run 100% on the 16-core Apple Neural Engine with 0% Metal GPU usage, keeping the GPU idle for local LLM decoding. Core ML 9 8-bit grouped-channel palettization halves body weight size from 1,748.3 MB to 878.6 MB and runs at 47.2 ms median latency while preserving 100.0% Recall@1 across Russian, English, and Spanish queries.
 
@@ -29,7 +37,7 @@ Native Apple Neural Engine conversions of [nvidia/Nemotron-3-Embed-1B-BF16](http
 
 ## What changed during porting
 
-1. Externalized the 131,072 x 2,048 token embedding table into a 512 MiB zero-copy memory-mapped FP16 binary sidecar (`nemotron3_embed_tokens_f16.bin`) so the ANE graph avoids large gather operations.
+1. Externalized the 131,072 x 2,048 token embedding table into a 536.9 MB (536.9 MB (512 MiB)) zero-copy memory-mapped FP16 binary sidecar (`nemotron3_embed_tokens_f16.bin`) so the ANE graph avoids large gather operations.
 2. Authored all 16 bidirectional Ministral3 blocks in ANE-native BC1S 1x1 convolution layout with static sequence bucket 256 and precomputed RoPE tables.
 3. Applied 8-bit grouped-channel k-means palettization with group size 32 via Core ML 9 to halve ANE DRAM traffic on the 1.14B transformer body, verified as 913 ANE ops, 0 GPU ops, and 0 CPU ops via MLComputePlan.
 
@@ -42,14 +50,18 @@ Recorded synchronously on an Apple M3 Max (48 GB unified memory, macOS 27.3 RC) 
 | Core ML 9 ANE LUT8 | 878.6 | 47.23 | 0.999083 | 100.0% |
 | Core AI ANE FP16 | 1,748.3 | 83.13 | 0.999972 | 100.0% |
 
-Across 48 live corpus calls, Core ML 9 LUT8 ANE reaches 48.85 ms median latency (p10 47.12 ms standalone, 27.37 dB SNR) with 1.0000 NDCG@10 across all four language pairs, running 1.76x faster standalone and 2.03x faster across 48 corpus calls than Core AI FP16 ANE (99.07 ms corpus median, 42.50 dB SNR). Body sizes above exclude the required 512 MiB mmap FP16 token sidecar (1.42 GB for the Core ML 9 LUT8 body plus sidecar, or 2.29 GB for Core AI FP16 plus sidecar; both variants ship in this repo).
+Across 48 live corpus calls, Core ML 9 LUT8 ANE reaches 48.85 ms median latency with 47.12 ms p10 standalone and 27.37 dB SNR. It holds 1.0000 NDCG@10 across all four language pairs, running 1.76x faster standalone and 2.03x faster across 48 corpus calls than Core AI FP16 ANE at 99.07 ms corpus median and 42.50 dB SNR. Body sizes above exclude the required 536.9 MB or 536.9 MB (512 MiB) mmap FP16 token sidecar, giving 1.42 GB for the Core ML 9 LUT8 body plus sidecar or 2.29 GB for Core AI FP16 plus sidecar; both variants ship in this repo.
 
 ### Matryoshka dimension truncation
 
-Truncating and L2-renormalizing the 2048-dimensional ANE output shrinks vector index storage on the 24-query suite, where 1 query equals 4.2% granularity. On Core AI FP16 ANE, Recall@1 holds at 100.0% for 2048d, 1024d, and 256d (table below). On Core ML 9 LUT8 ANE (48.1 ms live capture, 913 ANE ops, 0% GPU), Recall@1 hits 24/24 or 100.0% at 2048d and 23/24 or 95.8% at Matryoshka 256d for an 8x smaller vector database.
+Truncating and L2-renormalizing the 2048-dimensional ANE output shrinks vector index storage on the 24-query suite, where 1 query equals 4.2% granularity. On Core AI FP16 ANE, Recall@1 holds at 100.0% for 2048d, 1024d, and 256d in the table below. On Core ML 9 LUT8 ANE at 48.1 ms live capture across 913 ANE ops and 0% GPU, Recall@1 hits 24/24 or 100.0% at 2048d and 23/24 or 95.8% at Matryoshka 256d for an 8x smaller vector database.
 
 <img class="block dark:hidden" src="./assets/demo-nemotron3-lut8-matrix-light.svg" alt="Live Nemotron-3-Embed-1B Core ML 9 LUT8 ANE 24x24 cross-lingual retrieval matrix comparing full 2048d against Matryoshka 256d" />
 <img class="hidden dark:block" src="./assets/demo-nemotron3-lut8-matrix-dark.svg" alt="Live Nemotron-3-Embed-1B Core ML 9 LUT8 ANE 24x24 cross-lingual retrieval matrix comparing full 2048d against Matryoshka 256d" />
+
+Core AI FP16 ANE Matryoshka truncation sweep on the same 24-query RU/EN/ES corpus. The Core ML 9 LUT8 matrix above hits 100.0% at 2048d and 95.8% at 256d at 48.1 ms live pass vs 47.2 ms standalone median.
+
+Core AI FP16 ANE Matryoshka truncation sweep on the same 24-query RU/EN/ES corpus (while the Core ML 9 LUT8 matrix above reaches 100.0% at 2048d and 95.8% at 256d; 48.1 ms live matrix pass vs 47.2 ms standalone median):
 
 | Output dims | Index savings | Recall@1 | NDCG@10 |
 | ---: | ---: | ---: | ---: |
@@ -98,7 +110,7 @@ Original model and trained weights by NVIDIA Corporation ([nvidia/Nemotron-3-Emb
 ```bibtex
 @misc{nvidia2026nemotron3embed,
   title  = {Nemotron-3-Embed-1B: Multilingual dense text retrieval model},
-  author = {NVIDIA NeMo Retriever Team},
+  author = {NVIDIA Nemotron Retriever Team},
   year   = {2026},
   url    = {https://huggingface.co/nvidia/Nemotron-3-Embed-1B-BF16}
 }

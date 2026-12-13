@@ -17,9 +17,17 @@ tags:
   - document-layout
   - yolox
   - object-detection
+thumbnail: https://huggingface.co/alexpospekhov/Nemotron-Page-Elements-v3-Apple-Silicon-ANE/resolve/main/assets/showcase-yolox-ane-arxiv.png
 ---
 
 # Nemotron Page Elements v3 on Apple Neural Engine
+
+<p align="center">
+  <a href="https://github.com/alexpospekhov/nemo-retriever-apple-silicon">GitHub Code &amp; Scripts</a> |
+  <a href="https://huggingface.co/collections/alexpospekhov/nvidia-nemotron-retriever-on-apple-neural-engine-6b1e413f1c25be2686605b4d">HF Collection</a> |
+  <a href="https://huggingface.co/nvidia/nemotron-page-elements-v3">Base Model</a> |
+  <a href="https://huggingface.co/papers/2107.08430">Paper (arXiv:2107.08430)</a>
+</p>
 
 Native Apple Core AI Neural Engine conversion of [nvidia/nemotron-page-elements-v3](https://huggingface.co/nvidia/nemotron-page-elements-v3), a 54.15M parameter YOLOX document layout detector at 1024x1024 resolution. Runs 100% on the 16-core Apple Neural Engine in a single fused ANE region with 0% Metal GPU usage, executing 2.21x faster than the M3 Max 40-core GPU with exact 23/23 bounding-box agreement vs PyTorch FP32 on the reference page.
 
@@ -39,9 +47,9 @@ Recorded synchronously on Apple M3 Max (48 GB unified memory, macOS 27.3 RC) at 
 | --- | ---: | ---: | ---: | ---: |
 | Core AI ANE FP16 | 111.3 | 35.24 | 42.53 | 37.98 |
 | Core AI GPU FP16 | 108.4 | 68.78 | 94.03 | 63.88 |
-| Core ML 9 ANE LUT8 | 55.0 | 99.31 | 101.45 | 16.50 |
+| Core ML 9 LUT8 (not shipped) | 55.0 | 99.31 | 101.45 | 16.50 |
 
-Core AI ANE FP16 reaches 0.999921 cosine similarity vs FP32, compiles into 1 fused ANE region, and runs 2.21x faster than M3 Max GPU FP16 and 2.39x faster than Core ML 9 8-bit palettized ANE. On real arXiv 2406.08085 page 3, ANE matches PyTorch FP32 across all 6 detected classes with IoU 0.973 to 0.998 and score delta under 0.007.
+Core AI ANE FP16 reaches 0.999921 cosine similarity vs FP32, compiles into 1 fused ANE region, and runs 2.21x faster than M3 Max GPU FP16 and 2.39x faster than Core ML 9 8-bit palettized ANE. On real arXiv 2406.08085 page 3 (49.2 ms live single page vs 42.5 ms 20-iteration warmed median), ANE matches PyTorch FP32 across all 6/6 detections at >= 0.40 confidence (4 layout classes: chart, table, title, text) with IoU 0.973 to 0.998 and score delta under 0.007.
 
 <img class="block dark:hidden" src="./assets/chart-lut8-split-light.svg" alt="Core AI FP16 ANE vs Core ML 9 LUT8 ANE benchmark showing YOLOX 54M 2.39x speedup" />
 <img class="hidden dark:block" src="./assets/chart-lut8-split-dark.svg" alt="Core AI FP16 ANE vs Core ML 9 LUT8 ANE benchmark showing YOLOX 54M 2.39x speedup" />
@@ -81,7 +89,7 @@ Original model and trained weights by NVIDIA Corporation ([nvidia/nemotron-page-
 ```bibtex
 @misc{nvidia2026pageelementsv3,
   title  = {Nemotron Page Elements v3: Document layout object detection},
-  author = {NVIDIA NeMo Retriever Team},
+  author = {NVIDIA Nemotron Retriever Team},
   year   = {2026},
   url    = {https://huggingface.co/nvidia/nemotron-page-elements-v3}
 }
